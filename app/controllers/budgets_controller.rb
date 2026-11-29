@@ -11,7 +11,7 @@ class BudgetsController < ApplicationController
   def index
     @user = trial_account_owner
     unless @user
-      redirect_to login_path, alert: "請先登入。"
+      redirect_to login_path
       return
     end
 

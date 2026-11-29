@@ -28,4 +28,21 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     delete logout_path
     assert_redirected_to login_path
   end
+
+  test "session cookie is configured to persist for one week" do
+    assert_equal ActionDispatch::Session::CookieStore, Rails.application.config.session_store
+    assert_equal 1.week, Rails.application.config.session_options[:expire_after]
+  end
+
+  test "stale authenticity token on trial login redirects without red alert" do
+    ActionController::Base.allow_forgery_protection = true
+    begin
+      post trial_login_path, params: { authenticity_token: "stale-token" }
+      assert_redirected_to login_path
+      assert_equal "登入頁面已過期，請再試一次。", flash[:notice]
+      assert_nil flash[:alert]
+    ensure
+      ActionController::Base.allow_forgery_protection = false
+    end
+  end
 end

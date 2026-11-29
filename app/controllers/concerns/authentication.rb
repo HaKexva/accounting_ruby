@@ -33,7 +33,9 @@ module Authentication
     return if allow_anonymous_trial?
 
     store_return_location
-    redirect_to login_path, alert: "請先登入。"
+    # No flash: login page already explains how to sign in. A red alert here
+    # looked like an error after idle/session expiry.
+    redirect_to login_path
   end
 
   def store_return_location
