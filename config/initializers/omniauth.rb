@@ -29,3 +29,15 @@ end
 
 OmniAuth.config.allowed_request_methods = %i[post get]
 OmniAuth.config.silence_get_warning = true
+
+# TokenVerifier raises ActionController::InvalidAuthenticityToken, which is not
+# rescued by OmniAuth (only OmniAuth::AuthenticityError is). Convert so a stale
+# login-page CSRF token redirects to /auth/failure instead of a 422 page.
+Rails.application.config.after_initialize do
+  verifier = OmniAuth::RailsCsrfProtection::TokenVerifier.new
+  OmniAuth.config.request_validation_phase = lambda do |env|
+    verifier.call(env)
+  rescue ActionController::InvalidAuthenticityToken => e
+    raise OmniAuth::AuthenticityError, e.message
+  end
+end

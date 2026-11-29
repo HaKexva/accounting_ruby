@@ -19,6 +19,11 @@ class OauthCallbacksController < ApplicationController
   end
 
   def failure
+    if authenticity_failure?
+      redirect_to login_path, notice: "登入頁面已過期，請再試一次。"
+      return
+    end
+
     redirect_to login_path, alert: "登入失敗：#{failure_message}"
   end
 
@@ -26,5 +31,10 @@ class OauthCallbacksController < ApplicationController
 
   def failure_message
     params[:message].presence || "未知錯誤"
+  end
+
+  def authenticity_failure?
+    message = failure_message.to_s
+    message.match?(/authenticity|csrf|forgery/i)
   end
 end
