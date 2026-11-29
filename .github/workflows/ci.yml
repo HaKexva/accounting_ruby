@@ -13,7 +13,7 @@ jobs:
   scan_ruby:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.4.8-bookworm
+      image: ruby:3.4.13-bookworm
 
     steps:
       - name: Checkout code
@@ -31,7 +31,7 @@ jobs:
   scan_js:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.4.8-bookworm
+      image: ruby:3.4.13-bookworm
 
     steps:
       - name: Checkout code
@@ -46,7 +46,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.4.8-bookworm
+      image: ruby:3.4.13-bookworm
     env:
       RUBOCOP_CACHE_ROOT: tmp/rubocop
 
@@ -73,7 +73,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.4.8-bookworm
+      image: ruby:3.4.13-bookworm
 
     steps:
       - name: Checkout code
@@ -93,7 +93,7 @@ jobs:
   system-test:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.4.8-bookworm
+      image: ruby:3.4.13-bookworm
 
     steps:
       - name: Install packages

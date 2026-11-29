@@ -23,7 +23,7 @@ Sign in with **Google OAuth** at `/login` in production. **Local development** s
 
 ### Requirements
 
-- **Ruby** 3.4.x (`[.ruby-version](.ruby-version)` — currently `ruby-3.4.8`)
+- **Ruby** 3.4.x (`[.ruby-version](.ruby-version)` — currently `ruby-3.4.13`)
 - **Bundler**
 - **SQLite** for local dev (`[storage/](storage/)`)
 - **Node** not required — Tailwind is compiled by the `tailwindcss-rails` gem
